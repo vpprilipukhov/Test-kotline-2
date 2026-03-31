@@ -1,0 +1,44 @@
+# =============================================================================
+# Конфигурация приложения PDZ Check
+# =============================================================================
+
+server:
+  port: 8080
+
+spring:
+  # --- Настройки базы данных H2 (встроенная, для простоты запуска) ---
+  datasource:
+    # file-based H2, чтобы данные сохранялись между перезапусками
+    url: jdbc:h2:file:./data/pdzcheck;AUTO_SERVER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  # --- H2 Console для просмотра БД в браузере (http://localhost:8080/h2-console) ---
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  # --- Инициализация схемы БД из SQL-файлов ---
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:db/schema.sql
+      data-locations: classpath:db/data.sql
+
+  # --- Настройки загрузки файлов ---
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+# --- Jimmer ORM настройки ---
+jimmer:
+  # ВАЖНО: указываем язык kotlin, чтобы Spring создал бин KSqlClient (а не JSqlClient)
+  language: kotlin
+  # Диалект БД (H2 совместим с default)
+  show-sql: true
+  pretty-sql: true
+  # Маппинг имён: camelCase в Kotlin -> snake_case в БД
+  database-naming-strategy: LOWER_CASE
