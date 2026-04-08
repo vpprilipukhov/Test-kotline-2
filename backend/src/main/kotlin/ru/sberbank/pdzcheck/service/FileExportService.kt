@@ -37,10 +37,10 @@ class FileExportService(
      */
     fun exportToExcel(leadId: Long): ByteArray {
         // --- Шаг 1: Загружаем отчёты для лида ---
-        // Используем tuple-select, чтобы получить отчёт и id связанной PdzDzo одним запросом
-        val reportRows = sql.createQuery(PdzDzoReport::class) {
+        // Благодаря @IdView, pdzDzoId доступен как обычное свойство на сущности PdzDzoReport
+        val reports = sql.createQuery(PdzDzoReport::class) {
             where(table.leadId eq leadId)
-            select(table, table.pdzDzoId)
+            select(table)
         }.execute()
 
         // --- Шаг 2: Создаём новый Excel-файл ---
@@ -73,13 +73,12 @@ class FileExportService(
         }
 
         // --- Шаг 4: Заполняем данные ---
-        for ((rowIndex, pair) in reportRows.withIndex()) {
-            val (report, pdzDzoId) = pair
+        for ((rowIndex, report) in reports.withIndex()) {
             val dataRow = sheet.createRow(rowIndex + 1) // +1 потому что строка 0 — заголовок
 
-            // Загружаем связанную PdzDzo для получения ИНН, дебитора, ДЗО
+            // Загружаем связанную PdzDzo, используя явный FK report.pdzDzoId (@IdView)
             val pdzDzo = sql.createQuery(PdzDzo::class) {
-                where(table.id eq pdzDzoId)
+                where(table.id eq report.pdzDzoId)
                 select(table)
             }.execute().firstOrNull()
 

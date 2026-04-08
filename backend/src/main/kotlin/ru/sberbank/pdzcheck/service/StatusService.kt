@@ -38,17 +38,18 @@ class StatusService(
      */
     fun processLead(leadId: Long) {
         // --- Шаг 1: Получаем все отчёты для указанного лида ---
-        // Используем tuple-select, чтобы получить и отчёт, и id связанной PdzDzo
-        val reportRows = sql.createQuery(PdzDzoReport::class) {
+        // Благодаря @IdView в PdzDzoReport, поле leadId доступно как обычное свойство таблицы
+        val reports = sql.createQuery(PdzDzoReport::class) {
             where(table.leadId eq leadId)
-            select(table, table.pdzDzoId)
+            select(table)
         }.execute()
 
         // --- Шаг 2: Обрабатываем каждый отчёт ---
-        for ((report, pdzDzoId) in reportRows) {
-            // Шаг 2a: Загружаем связанную PdzDzo, чтобы получить ИНН
+        for (report in reports) {
+            // Шаг 2a: Загружаем связанную PdzDzo, используя явный FK report.pdzDzoId
+            // Благодаря @IdView("pdzDzo") мы обращаемся к FK напрямую без загрузки всей сущности
             val pdzDzo = sql.createQuery(PdzDzo::class) {
-                where(table.id eq pdzDzoId)
+                where(table.id eq report.pdzDzoId)
                 select(table)
             }.execute().firstOrNull() ?: continue
 
@@ -56,10 +57,11 @@ class StatusService(
             val checkResult = searchService.checkByInn(pdzDzo.inn)
 
             // Шаг 2c: Обновляем отчёт с результатами проверки
+            // Используем явные FK-поля pdzDzoId и leadId вместо создания объектов-ассоциаций
             sql.entities.save(PdzDzoReport {
                 id = report.id                               // Обновляем существующую запись
-                this.pdzDzo = pdzDzo                         // Сохраняем связь с PdzDzo
-                this.lead = Lead { id = leadId }             // Сохраняем связь с Lead
+                pdzDzoId = report.pdzDzoId                   // Явный FK на PdzDzo
+                this.leadId = leadId                         // Явный FK на Lead
                 checkDate = LocalDateTime.now()              // Обновляем дату проверки
                 bankruptcy = checkResult.bankruptcy          // Результат проверки на банкротство
                 liquidation = checkResult.liquidation        // Результат проверки на ликвидацию

@@ -68,9 +68,11 @@ class FileUploadService(
             }).modifiedEntity
 
             // Шаг 3c: Создаём пустой отчёт PdzDzoReport — будет заполнен после проверки
+            // Используем явные FK-поля pdzDzoId и leadId (через @IdView)
+            // вместо присвоения целых объектов-ассоциаций
             sql.entities.save(PdzDzoReport {
-                this.pdzDzo = pdzDzo
-                this.lead = lead
+                pdzDzoId = pdzDzo.id           // Явный FK на PdzDzo
+                leadId = lead.id               // Явный FK на Lead
                 checkDate = LocalDateTime.now()
                 bankruptcy = false             // Будет обновлено сервисом проверки
                 liquidation = false            // Будет обновлено сервисом проверки
