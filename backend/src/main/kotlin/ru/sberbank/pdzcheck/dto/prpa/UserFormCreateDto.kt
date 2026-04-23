@@ -1,18 +1,19 @@
 package ru.sberbank.pdzcheck.dto.prpa
 
-import jakarta.validation.constraints.NotBlank
-import jakarta.validation.constraints.NotNull
 import java.time.LocalDate
 
 /**
  * Запрос на создание записи пользовательской формы.
  *
  * Приходит с фронтенда при отправке формы пользователем.
- * Валидация: division, dueDate, commentUser — обязательны (последние три поля формы).
  *
- * После сохранения в той же транзакции выполняется:
- *   - поиск лидера (номинально)
- *   - создание задачи (номинально)
+ * Обязательные поля (последние три поля формы):
+ *   - division     — подразделение (PRPA / CUZ / PSIP)
+ *   - dueDate      — срок выполнения
+ *   - commentUser  — комментарий пользователя
+ *
+ * Валидация выполняется в UserFormCommandService через require/requireNotNull,
+ * а также на фронтенде через useForm({ validate: ... }).
  */
 data class UserFormCreateDto(
 
@@ -21,46 +22,27 @@ data class UserFormCreateDto(
 
     // ─── Клиент ──────────────────────────────────────────────────────────────
 
-    /** ID клиента из справочника */
     val clientId: Long?,
-
-    /** Наименование клиента */
     val clientName: String?,
-
-    /** ИНН клиента */
     val clientInn: String?,
 
     // ─── Сотрудник ───────────────────────────────────────────────────────────
 
-    /** ID сотрудника */
     val employeeId: Long?,
-
-    /** ID организации сотрудника */
     val employeeIdOrg: String?,
-
-    /** ФИО / наименование сотрудника */
     val employeeName: String?,
 
     // ─── Последние три поля — обязательны ────────────────────────────────────
 
     /**
      * Подразделение: PRPA, CUZ, PSIP.
-     * Обязательное поле (валидация на фронтенде и бэкенде).
+     * Валидируется через Division.valueOf() в сервисе.
      */
-    @field:NotBlank(message = "Подразделение обязательно для заполнения")
     val division: String?,
 
-    /**
-     * Срок выполнения (дедлайн).
-     * Обязательное поле (валидация на фронтенде и бэкенде).
-     */
-    @field:NotNull(message = "Срок обязателен для заполнения")
+    /** Срок выполнения (дедлайн) */
     val dueDate: LocalDate?,
 
-    /**
-     * Комментарий пользователя.
-     * Обязательное поле (валидация на фронтенде и бэкенде).
-     */
-    @field:NotBlank(message = "Комментарий обязателен для заполнения")
+    /** Комментарий пользователя */
     val commentUser: String?
 )

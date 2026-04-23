@@ -7,12 +7,8 @@ import java.time.LocalDateTime
 /**
  * Подразделение пользователя.
  *
- * В БД хранится как строка (стратегия NAME), а не порядковый номер.
- * Это важно для читаемости данных в таблице и устойчивости к изменению порядка.
- *
- * PRPA  → ПРПА
- * CUZ   → ЦУЗ
- * PSIP  → ПСИП
+ * Значения: PRPA (ПРПА), CUZ (ЦУЗ), PSIP (ПСИП).
+ * Хранится в БД как строка — конвертация делается в сервисном слое.
  */
 enum class Division {
     PRPA,
@@ -21,18 +17,19 @@ enum class Division {
 }
 
 /**
- * Сущность "Форма пользователя" в схеме pcp_prpa_task.
+ * Сущность "Форма пользователя" (модуль ПРПА/ЦУЗ/ПСИП).
  *
+ * Логически принадлежит схеме pcp_prpa_task.
  * Два этапа заполнения:
- *   1. Пользователь создаёт запись через форму (form_date, client_*, employee_*,
+ *   1. Пользователь создаёт запись (form_date, client_*, employee_*,
  *      division, due_date, comment_user).
  *   2. Лидер дополняет запись (comment_leader, clarification, attribute_composition)
- *      через отдельный эндпоинт PUT /api/pcp-prpa/user-form/{id}/leader.
+ *      через PUT /api/pcp-prpa/user-form/{id}/leader.
  *
- * Поле value — резервное, доступно для расширения без миграции схемы.
+ * Поле value — резервное, доступно для расширения.
  */
 @Entity
-@Table(name = "user_form", schema = "pcp_prpa_task")
+@Table(name = "user_form")
 interface UserForm {
 
     /** Уникальный идентификатор записи (автоинкремент) */
@@ -40,35 +37,29 @@ interface UserForm {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     val id: Long
 
-    /** Дата, заполняемая пользователем в форме */
+    /** Дата, заполняемая пользователем */
     @Column(name = "form_date")
     val formDate: LocalDate
 
     // ─── Поля клиента ────────────────────────────────────────────────────────
 
-    /** ID клиента из справочника */
     @Column(name = "client_id")
     val clientId: Long
 
-    /** Наименование клиента */
     @Column(name = "client_name")
     val clientName: String
 
-    /** ИНН клиента */
     @Column(name = "client_inn")
     val clientInn: String
 
     // ─── Поля сотрудника ─────────────────────────────────────────────────────
 
-    /** ID сотрудника из справочника оргструктуры */
     @Column(name = "employee_id")
     val employeeId: Long
 
-    /** ID организации сотрудника */
     @Column(name = "employee_id_org")
     val employeeIdOrg: String
 
-    /** ФИО или наименование сотрудника */
     @Column(name = "employee_name")
     val employeeName: String
 
@@ -76,59 +67,43 @@ interface UserForm {
 
     /**
      * Подразделение: PRPA (ПРПА), CUZ (ЦУЗ), PSIP (ПСИП).
-     *
-     * Хранится в БД как строка (NAME стратегия), чтобы не зависеть
-     * от порядка объявления enum-значений.
+     * Хранится как строка — валидация через Division.valueOf() в сервисе.
      */
     @Column(name = "division")
-    @EnumType(EnumType.Strategy.NAME)
-    val division: Division
+    val division: String
 
     // ─── Сроки ───────────────────────────────────────────────────────────────
 
-    /** Срок выполнения (дедлайн), выбранный пользователем */
     @Column(name = "due_date")
     val dueDate: LocalDate
 
     // ─── Комментарии ─────────────────────────────────────────────────────────
 
-    /** Комментарий пользователя (заполняется при создании записи, обязателен) */
+    /** Комментарий пользователя (заполняется при создании, обязателен) */
     @Column(name = "comment_user")
     val commentUser: String?
 
-    /**
-     * Комментарий лидера.
-     * Null при создании записи — заполняется лидером на втором этапе.
-     */
+    /** Комментарий лидера (null до второго этапа) */
     @Column(name = "comment_leader")
     val commentLeader: String?
 
     // ─── Резервное поле ──────────────────────────────────────────────────────
 
-    /**
-     * Резервное поле для любых дополнительных данных.
-     * Оставлено для расширения без изменения схемы.
-     */
-    @Column(name = "value")
+    /** Резервное поле; "value" зарезервировано в H2, используем extra_value */
+    @Column(name = "extra_value")
     val value: String?
 
-    // ─── Поля второго этапа (заполняются лидером) ────────────────────────────
+    // ─── Поля второго этапа (лидер) ──────────────────────────────────────────
 
-    /**
-     * Уточнение — дополнительная информация от лидера.
-     * Null до момента заполнения лидером.
-     */
+    /** Уточнение от лидера (null до второго этапа) */
     @Column(name = "clarification")
     val clarification: String?
 
-    /**
-     * Атрибутный состав — структурированные атрибуты, вносимые лидером.
-     * Null до момента заполнения лидером.
-     */
+    /** Атрибутный состав от лидера (null до второго этапа) */
     @Column(name = "attribute_composition")
     val attributeComposition: String?
 
-    /** Дата и время создания записи (устанавливается автоматически) */
+    /** Дата и время создания записи */
     @Column(name = "created_at")
     val createdAt: LocalDateTime
 }

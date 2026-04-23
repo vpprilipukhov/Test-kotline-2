@@ -1,6 +1,5 @@
 package ru.sberbank.pdzcheck.controller
 
-import jakarta.validation.Valid
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.*
 import ru.sberbank.pdzcheck.dto.prpa.*
@@ -55,7 +54,7 @@ class PrpaController(
      */
     // @PreAuthorize(PrpaRoles.PRPA_USER)
     @PostMapping("/user-form")
-    fun submitUserForm(@Valid @RequestBody dto: UserFormCreateDto): ResponseEntity<Map<String, Any>> {
+    fun submitUserForm(@RequestBody dto: UserFormCreateDto): ResponseEntity<Map<String, Any>> {
         val id = commandService.submitUserForm(dto)
         return ResponseEntity.ok(mapOf("id" to id, "message" to "Запись создана успешно"))
     }

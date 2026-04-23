@@ -71,7 +71,7 @@ data class UserFormResponseDto(
             employeeId = entity.employeeId,
             employeeIdOrg = entity.employeeIdOrg,
             employeeName = entity.employeeName,
-            division = entity.division.name,
+            division = entity.division,
             dueDate = entity.dueDate,
             commentUser = entity.commentUser,
             commentLeader = entity.commentLeader,

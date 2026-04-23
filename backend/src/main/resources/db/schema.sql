@@ -6,19 +6,18 @@
 -- Схема и таблицы для модуля ПРПА (pcp_prpa_task)
 -- =============================================================================
 
--- Создаём отдельную схему для задач ПРПА/ЦУЗ/ПСИП
-CREATE SCHEMA IF NOT EXISTS pcp_prpa_task;
-
 -- ---------------------------------------------------------------------------
--- USER_FORM — Форма пользователя (модуль ПРПА)
+-- USER_FORM — Форма пользователя (модуль ПРПА / ЦУЗ / ПСИП)
+--
+-- Логически принадлежит схеме pcp_prpa_task. Размещена в дефолтной схеме
+-- H2 из-за ограничений Jimmer 0.8.x (@Table не поддерживает schema=).
+-- При миграции на PostgreSQL можно переместить в схему pcp_prpa_task.
 --
 -- Жизненный цикл записи:
---   1. Пользователь заполняет форму (все поля кроме comment_leader, clarification,
---      attribute_composition) → сохраняется через POST /api/pcp-prpa/user-form
---   2. Лидер дополняет запись тремя полями по ID →
---      PUT /api/pcp-prpa/user-form/{id}/leader
+--   1. Пользователь создаёт запись → POST /api/pcp-prpa/user-form
+--   2. Лидер дополняет три поля → PUT /api/pcp-prpa/user-form/{id}/leader
 -- ---------------------------------------------------------------------------
-CREATE TABLE IF NOT EXISTS pcp_prpa_task.user_form (
+CREATE TABLE IF NOT EXISTS user_form (
     id                    BIGINT AUTO_INCREMENT PRIMARY KEY, -- Уникальный идентификатор записи
 
     -- Дата, указанная пользователем в форме
@@ -46,8 +45,8 @@ CREATE TABLE IF NOT EXISTS pcp_prpa_task.user_form (
     -- Комментарий лидера (заполняется лидером на втором этапе)
     comment_leader        VARCHAR(2000),
 
-    -- Резервное поле (запас для будущих данных)
-    value                 VARCHAR(2000),
+    -- Резервное поле (запас для будущих данных); "value" зарезервировано в H2
+    extra_value           VARCHAR(2000),
 
     -- Уточнение (заполняется лидером на втором этапе)
     clarification         VARCHAR(2000),
