@@ -1,4 +1,4 @@
-package ru.sberbank.pdzcheck.entity
+package ru.sberbank.pcp.entity
 
 import org.babyfish.jimmer.sql.*
 import java.time.LocalDate

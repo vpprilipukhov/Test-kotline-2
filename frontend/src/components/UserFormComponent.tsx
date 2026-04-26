@@ -19,9 +19,9 @@ import dayjs from 'dayjs';
 
 import type { ClientDto, Division, EmployeeDto, UserFormValues } from '@/types/prpa';
 import { DIVISION_LABELS } from '@/types/prpa';
-import { useGetClients } from '@/hooks/prpa/useGetClients';
-import { useGetEmployees } from '@/hooks/prpa/useGetEmployees';
-import { useSubmitUserForm } from '@/hooks/prpa/useSubmitUserForm';
+import { useGetClients } from '@/hooks/useGetClients';
+import { useGetEmployees } from '@/hooks/useGetEmployees';
+import { useSubmitUserForm } from '@/hooks/useSubmitUserForm';
 
 /**
  * Форма создания записи пользователем (этап 1).

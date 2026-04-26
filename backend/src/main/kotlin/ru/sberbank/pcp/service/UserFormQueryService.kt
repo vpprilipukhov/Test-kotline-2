@@ -1,10 +1,10 @@
-package ru.sberbank.pdzcheck.service.prpa
+package ru.sberbank.pcp.service
 
 import org.babyfish.jimmer.sql.kt.KSqlClient
 import org.babyfish.jimmer.sql.kt.ast.expression.eq
 import org.springframework.stereotype.Service
-import ru.sberbank.pdzcheck.dto.prpa.UserFormResponseDto
-import ru.sberbank.pdzcheck.entity.UserForm
+import ru.sberbank.pcp.dto.UserFormResponseDto
+import ru.sberbank.pcp.entity.UserForm
 
 /**
  * Сервис запросов для пользовательской формы (ПРПА).

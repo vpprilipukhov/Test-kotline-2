@@ -1,5 +1,5 @@
 # =============================================================================
-# Конфигурация приложения PDZ Check
+# Конфигурация приложения PCP (ПРПА / ЦУЗ / ПСИП)
 # =============================================================================
 
 server:
@@ -9,7 +9,7 @@ spring:
   # --- Настройки базы данных H2 (встроенная, для простоты запуска) ---
   datasource:
     # file-based H2, чтобы данные сохранялись между перезапусками
-    url: jdbc:h2:file:./data/pdzcheck;AUTO_SERVER=TRUE
+    url: jdbc:h2:file:./data/pcp;AUTO_SERVER=TRUE
     driver-class-name: org.h2.Driver
     username: sa
     password:
@@ -25,13 +25,6 @@ spring:
     init:
       mode: always
       schema-locations: classpath:db/schema.sql
-      data-locations: classpath:db/data.sql
-
-  # --- Настройки загрузки файлов ---
-  servlet:
-    multipart:
-      max-file-size: 10MB
-      max-request-size: 10MB
 
 # --- Jimmer ORM настройки ---
 jimmer:

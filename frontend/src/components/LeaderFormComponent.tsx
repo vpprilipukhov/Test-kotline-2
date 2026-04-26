@@ -14,8 +14,8 @@ import {
 } from '@mantine/core';
 
 import type { LeaderFormValues } from '@/types/prpa';
-import { useGetUserForm } from '@/hooks/prpa/useGetUserForm';
-import { useSubmitLeaderForm } from '@/hooks/prpa/useSubmitLeaderForm';
+import { useGetUserForm } from '@/hooks/useGetUserForm';
+import { useSubmitLeaderForm } from '@/hooks/useSubmitLeaderForm';
 import { DIVISION_LABELS } from '@/types/prpa';
 
 /**

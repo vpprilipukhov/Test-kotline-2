@@ -1,4 +1,4 @@
-package ru.sberbank.pdzcheck.dto.prpa
+package ru.sberbank.pcp.dto
 
 /**
  * Опция клиента для выпадающего списка на форме.

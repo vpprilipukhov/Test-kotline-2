@@ -1,4 +1,4 @@
-package ru.sberbank.pdzcheck.config
+package ru.sberbank.pcp.config
 
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration

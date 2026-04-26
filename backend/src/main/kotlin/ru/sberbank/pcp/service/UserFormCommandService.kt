@@ -1,13 +1,13 @@
-package ru.sberbank.pdzcheck.service.prpa
+package ru.sberbank.pcp.service
 
 import org.babyfish.jimmer.sql.kt.KSqlClient
 import org.slf4j.LoggerFactory
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
-import ru.sberbank.pdzcheck.dto.prpa.LeaderFormUpdateDto
-import ru.sberbank.pdzcheck.dto.prpa.UserFormCreateDto
-import ru.sberbank.pdzcheck.entity.Division
-import ru.sberbank.pdzcheck.entity.UserForm
+import ru.sberbank.pcp.dto.LeaderFormUpdateDto
+import ru.sberbank.pcp.dto.UserFormCreateDto
+import ru.sberbank.pcp.entity.Division
+import ru.sberbank.pcp.entity.UserForm
 import java.time.LocalDateTime
 
 /**

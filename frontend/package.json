@@ -1,5 +1,5 @@
 {
-  "name": "pdz-check-frontend",
+  "name": "pcp-frontend",
   "private": true,
   "version": "0.0.1",
   "type": "module",
@@ -11,14 +11,11 @@
   "dependencies": {
     "@mantine/core": "^7.15.3",
     "@mantine/hooks": "^7.15.3",
-    "@mantine/dropzone": "^7.15.3",
     "@mantine/form": "^7.15.3",
     "@mantine/dates": "^7.15.3",
-    "@mantine/notifications": "^7.15.3",
     "@tanstack/react-query": "^5.62.0",
     "axios": "^1.7.9",
     "dayjs": "^1.11.13",
-    "mantine-react-table": "^2.0.0-beta.7",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },

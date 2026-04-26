@@ -1,6 +1,6 @@
-package ru.sberbank.pdzcheck.dto.prpa
+package ru.sberbank.pcp.dto
 
-import ru.sberbank.pdzcheck.entity.UserForm
+import ru.sberbank.pcp.entity.UserForm
 import java.time.LocalDate
 import java.time.LocalDateTime
 

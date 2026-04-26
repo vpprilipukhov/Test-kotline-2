@@ -38,10 +38,6 @@ dependencies {
     // KSP-процессор для генерации Jimmer-кода (Draft, Fetcher, Table классы)
     ksp("org.babyfish.jimmer:jimmer-ksp:${jimmerVersion}")
 
-    // ===== Apache POI — библиотека для работы с Excel файлами =====
-    // poi-ooxml поддерживает формат .xlsx (Office Open XML)
-    implementation("org.apache.poi:poi-ooxml:5.2.5")
-
     // ===== База данных H2 — встроенная БД для простоты запуска =====
     runtimeOnly("com.h2database:h2")
 

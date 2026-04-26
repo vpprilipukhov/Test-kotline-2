@@ -1,1 +1,1 @@
-rootProject.name = "pdz-check"
+rootProject.name = "pcp"

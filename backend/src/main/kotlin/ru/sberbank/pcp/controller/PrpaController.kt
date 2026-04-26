@@ -1,10 +1,10 @@
-package ru.sberbank.pdzcheck.controller
+package ru.sberbank.pcp.controller
 
 import org.springframework.http.ResponseEntity
 import org.springframework.web.bind.annotation.*
-import ru.sberbank.pdzcheck.dto.prpa.*
-import ru.sberbank.pdzcheck.service.prpa.UserFormCommandService
-import ru.sberbank.pdzcheck.service.prpa.UserFormQueryService
+import ru.sberbank.pcp.dto.*
+import ru.sberbank.pcp.service.UserFormCommandService
+import ru.sberbank.pcp.service.UserFormQueryService
 
 /**
  * REST-контроллер для работы с пользовательскими формами модуля ПРПА.
